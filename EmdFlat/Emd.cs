@@ -64,7 +64,7 @@ namespace EmdFlat
         /// </param>
         /// <param name="maxIterations">
         /// The maximum number of iterations.
-        /// If this limit is exceeded, an <see cref="EmdException"/> is thrown.
+        /// If this limit is exceeded, an <see cref="EmdFlatException"/> is thrown.
         /// </param>
         public Emd(int maxSigSize1 = 100, int maxSigSize2 = 100, int maxIterations = 500)
         {
@@ -119,7 +119,7 @@ namespace EmdFlat
         /// <returns>
         /// The computed Earth Mover's Distance.
         /// </returns>
-        /// <exception cref="EmdException">
+        /// <exception cref="EmdFlatException">
         /// Failed to compute the Earth Mover's Distance.
         /// </exception>
         public double emd<feature_t>(
@@ -155,7 +155,7 @@ namespace EmdFlat
                     }
 
                     if (itr == maxIterations)
-                        throw new EmdException($"The iteration count reached the maximum of '{maxIterations}'.");
+                        throw new EmdFlatException($"The iteration count reached the maximum of '{maxIterations}'.");
                 }
 
                 /* COMPUTE THE TOTAL FLOW */
@@ -205,7 +205,7 @@ namespace EmdFlat
 
                 if (_n1 > maxSigSize1 || _n2 > maxSigSize2)
                 {
-                    throw new EmdException($"The signature sizes exceed the configured limits ('{maxSigSize1}' and '{maxSigSize2}'), but were '{_n1}' and '{_n2}'.");
+                    throw new EmdFlatException($"The signature sizes exceed the configured limits ('{maxSigSize1}' and '{maxSigSize2}'), but were '{_n1}' and '{_n2}'.");
                 }
 
                 /* COMPUTE THE DISTANCE MATRIX */
@@ -379,7 +379,7 @@ namespace EmdFlat
                 }
                 if (!found)
                 {
-                    throw new EmdException("An unexpected error occurred while finding basic variables.");
+                    throw new EmdFlatException("An unexpected error occurred while finding basic variables.");
                 }
             }
         }
@@ -406,7 +406,7 @@ namespace EmdFlat
 
             if (deltaMin == INFINITY)
             {
-                throw new EmdException("An unexpected error occurred while checking optimality.");
+                throw new EmdFlatException("An unexpected error occurred while checking optimality.");
             }
 
             _EnterX->i = minI;
@@ -561,7 +561,7 @@ namespace EmdFlat
 
                 if (CurX == Loop)
                 {
-                    throw new EmdException("An unexpected error occurred while finding a loop.");
+                    throw new EmdFlatException("An unexpected error occurred while finding a loop.");
                 }
 
                 return steps;
